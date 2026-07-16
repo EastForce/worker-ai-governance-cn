@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1",
+  "case_id": "SYNTH-AI-001",
+  "data_classification": "synthetic",
+  "jurisdiction": {
+    "country": "中国",
+    "region": "unknown"
+  },
+  "scenario_type": "algorithmic_scheduling",
+  "system_purpose": "在合成制造场景中辅助生成班次安排",
+  "affected_decisions": [
+    "排班",
+    "夜班分配"
+  ],
+  "user_reported_facts": [
+    {
+      "id": "F1",
+      "statement": "某合成试点使用软件生成下一周期班次。"
+    },
+    {
+      "id": "F2",
+      "statement": "合成通知没有说明谁拥有人工改判权限。"
+    }
+  ],
+  "known_unknowns": [
+    {
+      "id": "U1",
+      "statement": "规则版本、结束日期与回退条件未知。"
+    }
+  ],
+  "source_claims": [
+    {
+      "id": "C1",
+      "source_role": "employer",
+      "statement": "合成通知称系统只用于辅助排班。"
+    }
+  ],
+  "evidence_available": [
+    {
+      "id": "E1",
+      "category": "合成通知",
+      "description": "不含真实主体的虚构页面字段说明。"
+    }
+  ],
+  "discussion_goals": [
+    "核实人工复核、规则版本和试点回退条件。"
+  ],
+  "rule_inputs": {
+    "adverse_decision": {
+      "value": true,
+      "fact_refs": ["F1"]
+    },
+    "human_review": {
+      "value": "unknown",
+      "fact_refs": ["F2"]
+    },
+    "appeal": {
+      "value": "unknown",
+      "fact_refs": []
+    },
+    "rule_version_known": {
+      "value": "unknown",
+      "fact_refs": []
+    },
+    "worker_participation": {
+      "value": "unknown",
+      "fact_refs": []
+    },
+    "pilot": {
+      "value": true,
+      "fact_refs": ["F1"]
+    },
+    "end_date_known": {
+      "value": "unknown",
+      "fact_refs": []
+    },
+    "rollback_available": {
+      "value": "unknown",
+      "fact_refs": []
+    },
+    "failure_threshold_known": {
+      "value": "unknown",
+      "fact_refs": []
+    }
+  }
+}

@@ -1,0 +1,49 @@
+name: 专家或同行公开审阅
+description: 只用公开来源和合成案例审阅本项目
+title: "[审阅] "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        审阅不表示支持、加入、代理或授权。请勿提交真实个人、单位、账号、内部文件或具体劳动争议材料。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 审阅类别
+      options:
+        - 事实错误
+        - 隐私或安全
+        - 工具可用性
+        - 制度反论
+        - 代码缺陷
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: 需要核查的具体命题或行为
+      description: 请定位文件、函数或文字，并避免粘贴任何真实案例。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 公开依据或合成复现
+      description: 对事实命题请给一手来源、日期与适用范围；代码问题请给最小合成复现。
+    validations:
+      required: true
+  - type: textarea
+    id: counterargument
+    attributes:
+      label: 最强反论与反转条件
+      description: 什么理由支持当前做法，什么新证据会改变你的结论？
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我确认未提交真实个人、单位、账号、内部文件、争议卷宗、精确位置或凭据。
+          required: true
